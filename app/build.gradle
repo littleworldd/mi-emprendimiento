@@ -15,22 +15,31 @@ android {
     }
 
     // Firma fija: permite instalar actualizaciones sin perder los datos.
+    // Las contraseñas NO están en el código: se leen de variables de entorno,
+    // que en GitHub Actions vienen de los secretos del repositorio.
+    def storePass = System.getenv('SUSANA_STORE_PASSWORD')
+    def keyPass = System.getenv('SUSANA_KEY_PASSWORD')
+    def firmaDisponible = storePass && keyPass
+
     signingConfigs {
-        susana {
-            storeFile file('susana.keystore')
-            storePassword 'susana2026'
-            keyAlias 'susana'
-            keyPassword 'susana2026'
+        if (firmaDisponible) {
+            susana {
+                storeFile file('susana.keystore')
+                storePassword storePass
+                keyAlias 'susana'
+                keyPassword keyPass
+            }
         }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.susana
+            if (firmaDisponible) signingConfig signingConfigs.susana
         }
         debug {
-            signingConfig signingConfigs.susana
+            // Sin las contraseñas se usa la llave de depuración de Android
+            if (firmaDisponible) signingConfig signingConfigs.susana
         }
     }
 

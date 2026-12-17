@@ -101,7 +101,7 @@ flowchart TB
 - **Privacidad por diseño:** sin permiso de internet; la WebView bloquea cualquier página externa.
 - **Guardado a prueba de fallos:** escritura atómica (archivo temporal + renombrado) y copia previa por si el archivo principal se daña.
 - **Excel sin dependencias:** `xlsx.js` arma el archivo `.xlsx` desde cero (ZIP + CRC32 + XML de Office Open XML), con formatos de dinero, fecha y porcentaje.
-- **Actualizaciones sin pérdida de datos:** el APK se firma siempre con la misma llave, así cada versión se instala sobre la anterior.
+- **Actualizaciones sin pérdida de datos:** el APK se firma siempre con la misma llave, así cada versión se instala sobre la anterior. Las contraseñas de la firma se guardan como secretos de GitHub, no en el código.
 - **CI/CD:** cada cambio en `main` compila el APK y lo publica como Release; el enlace de descarga apunta siempre a la última versión.
 
 ## 🚀 Instalación
@@ -117,9 +117,11 @@ Requisitos: **JDK 17** y **Android SDK**.
 ```bash
 git clone https://github.com/littleworldd/mi-emprendimiento.git
 cd mi-emprendimiento
-./gradlew assembleRelease
-# APK en app/build/outputs/apk/release/app-release.apk
+./gradlew assembleDebug
+# APK en app/build/outputs/apk/debug/app-debug.apk
 ```
+
+> 🔐 Las contraseñas de la firma oficial no están en el código: GitHub Actions las toma de los secretos `SUSANA_STORE_PASSWORD` y `SUSANA_KEY_PASSWORD`. Sin ellas, la compilación local usa la llave de depuración de Android.
 
 > 💡 Para probar solo la interfaz, abre `app/src/main/assets/index.html` en el navegador: sin el puente Android, la app guarda los datos en `localStorage`.
 
