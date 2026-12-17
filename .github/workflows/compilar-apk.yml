@@ -29,7 +29,22 @@ jobs:
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Revisar que existan los secretos de la firma
+        env:
+          SUSANA_STORE_PASSWORD: ${{ secrets.SUSANA_STORE_PASSWORD }}
+          SUSANA_KEY_PASSWORD: ${{ secrets.SUSANA_KEY_PASSWORD }}
+        run: |
+          # Sin la firma correcta el APK no podría instalarse encima de la versión anterior,
+          # así que es mejor detenerse que publicar un APK distinto.
+          if [ -z "$SUSANA_STORE_PASSWORD" ] || [ -z "$SUSANA_KEY_PASSWORD" ]; then
+            echo "::error::Faltan los secretos SUSANA_STORE_PASSWORD y/o SUSANA_KEY_PASSWORD (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
       - name: Compilar la app
+        env:
+          SUSANA_STORE_PASSWORD: ${{ secrets.SUSANA_STORE_PASSWORD }}
+          SUSANA_KEY_PASSWORD: ${{ secrets.SUSANA_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
