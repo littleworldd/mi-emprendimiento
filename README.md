@@ -8,7 +8,7 @@
 
 [![Compilar APK](https://github.com/littleworldd/mi-emprendimiento/actions/workflows/compilar-apk.yml/badge.svg)](https://github.com/littleworldd/mi-emprendimiento/actions/workflows/compilar-apk.yml)
 [![Última versión](https://img.shields.io/github/v/release/littleworldd/mi-emprendimiento?label=versi%C3%B3n&color=D81B60)](https://github.com/littleworldd/mi-emprendimiento/releases/latest)
-[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
+[![Licencia: Todos los derechos reservados](https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-red)](LICENSE)
 ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
@@ -106,6 +106,8 @@ flowchart TB
 
 ## 🚀 Instalación
 
+> ⚠️ **Solo para uso autorizado.** Estas instrucciones documentan cómo se instala y compila el proyecto, pero no otorgan permiso para hacerlo. Descargar, instalar, compilar o usar esta app requiere autorización escrita del autor (ver [LICENSE](LICENSE)).
+
 ### Usar la app
 1. Desde un celular Android, descarga el [**APK más reciente**](https://github.com/littleworldd/mi-emprendimiento/releases/latest/download/MiEmprendimiento.apk).
 2. Ábrelo y acepta instalar apps de origen desconocido si el teléfono lo pide.
@@ -152,4 +154,8 @@ GitHub: [@littleworldd](https://github.com/littleworldd)
 
 ## 📄 Licencia
 
-Distribuido bajo la licencia **MIT**. Ver [`LICENSE`](LICENSE).
+© 2026 Juan Pablo Caro Carrasco. Todos los derechos reservados.
+
+Este repositorio es público solo como portafolio: puedes ver el código, pero no copiarlo, modificarlo ni usarlo sin autorización escrita. Los archivos del Gradle Wrapper mantienen su propia licencia (Apache 2.0). Detalles en [`LICENSE`](LICENSE).
+
+Contacto: [@littleworldd](https://github.com/littleworldd)

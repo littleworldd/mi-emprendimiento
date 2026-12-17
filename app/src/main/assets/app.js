@@ -1,3 +1,4 @@
+// © 2026 Juan Pablo Caro Carrasco. Todos los derechos reservados. Prohibida su copia o uso sin autorización. Ver LICENSE.
 'use strict';
 /* ================= Utilidades ================= */
 const $ = (s, el = document) => el.querySelector(s);
