@@ -1,3 +1,4 @@
+// © 2026 Juan Pablo Caro Carrasco. Todos los derechos reservados. Prohibida su copia o uso sin autorización. Ver LICENSE.
 /* Generador mínimo de archivos Excel (.xlsx) sin librerías externas.
    Tipos de celda:  "texto" | 123 | {h:"Encabezado"} | {b:"Negrita"} | {m:1990} dinero
                     {bm:1990} dinero negrita | {d:"2026-11-25"} fecha | {p:0.35} porcentaje */

@@ -1,3 +1,4 @@
+// © 2026 Juan Pablo Caro Carrasco. Todos los derechos reservados. Prohibida su copia o uso sin autorización. Ver LICENSE.
 package cl.susana.emprendimiento;
 
 import android.app.Activity;
