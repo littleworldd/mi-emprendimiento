@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Emprendimiento · Presentación de la app</title>
+<meta name="description" content="App Android para registrar ventas, gastos, deudas e inversión de un pequeño emprendimiento. Proyecto de Juan Pablo Caro Carrasco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #D81B60; --rosa-2: #F06292; --rosa-claro: #FCE4EC; --tinta: #1d1a22; --gris: #6b6472;
+    --linea: #eee6ec; --fondo: #fff8fb; --verde: #2E7D32; --azul: #1E88E5; --naranja: #FB8C00;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #2a2530; scroll-snap-type: y mandatory; }
+  body { font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 16px 80px; }
+  .slide { width: min(100%, 1280px, calc((100vh - 56px) * 16 / 9)); aspect-ratio: 16 / 9; container-type: inline-size;
+    background: #fff; border-radius: 14px; overflow: hidden; position: relative; scroll-snap-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .in { position: absolute; inset: 0; padding: 5.2cqw 6cqw; display: flex; flex-direction: column; }
+  .num { position: absolute; right: 3.2cqw; bottom: 2.6cqw; font-size: 1cqw; color: var(--gris); letter-spacing: .08em; }
+  .marca { position: absolute; left: 6cqw; bottom: 2.6cqw; font-size: 1cqw; color: var(--gris); letter-spacing: .08em; text-transform: uppercase; }
+  .kick { font-size: 1.15cqw; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rosa); margin-bottom: 1.2cqw; }
+  h1 { font-size: 5.6cqw; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; }
+  h2 { font-size: 3.3cqw; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin-bottom: 2.4cqw; }
+  p, li { font-size: 1.55cqw; line-height: 1.5; color: #3b3541; }
+  b, strong { color: var(--tinta); }
+  .rosa { color: var(--rosa); }
+
+  /* Teléfono */
+  .tel { width: 17cqw; aspect-ratio: 780 / 1688; border-radius: 2.6cqw; background: #16131a; padding: .55cqw;
+    box-shadow: 0 2.2cqw 4cqw rgba(80, 10, 40, .28); flex: none; }
+  .tel img { width: 100%; height: 100%; display: block; border-radius: 2.1cqw; object-fit: cover; }
+  .tel.sm { width: 14cqw; }
+
+  /* 1 · Portada */
+  .portada { background: radial-gradient(120% 140% at 100% 0%, #F48FB1 0%, var(--rosa) 45%, #8E0E44 100%); color: #fff; }
+  .portada .in { flex-direction: row; align-items: center; gap: 4cqw; }
+  .portada .txt { flex: 1; }
+  .portada .kick { color: #ffd6e6; }
+  .portada h1 { color: #fff; }
+  .portada p { color: #ffe3ee; font-size: 1.8cqw; margin-top: 1.8cqw; max-width: 40cqw; }
+  .portada .autor { margin-top: 3.6cqw; display: flex; align-items: center; gap: 1.2cqw; }
+  .portada .autor .av { width: 4.2cqw; height: 4.2cqw; border-radius: 50%; background: #fff; color: var(--rosa); display: grid; place-items: center; font-weight: 800; font-size: 1.5cqw; }
+  .portada .autor div { font-size: 1.4cqw; line-height: 1.35; }
+  .portada .autor small { display: block; color: #ffd6e6; font-size: 1.1cqw; }
+  .portada .fonos { display: flex; gap: 1.6cqw; align-items: flex-end; }
+  .portada .fonos .tel:nth-child(1) { transform: translateY(3cqw) rotate(-5deg); }
+  .portada .fonos .tel:nth-child(2) { transform: translateY(-1.2cqw); }
+  .portada .marca, .portada .num { color: #ffd6e6; }
+
+  /* 2 · Problema */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; flex: 1; align-items: center; }
+  .lista { list-style: none; display: grid; gap: 1.5cqw; }
+  .lista li { display: flex; gap: 1.2cqw; align-items: flex-start; }
+  .lista li .ic { flex: none; width: 3.4cqw; height: 3.4cqw; border-radius: 1cqw; background: var(--rosa-claro); display: grid; place-items: center; font-size: 1.7cqw; }
+  .lista li b { display: block; font-size: 1.6cqw; }
+  .lista li span { font-size: 1.35cqw; color: var(--gris); line-height: 1.45; }
+  .cita { background: var(--fondo); border: 1px solid var(--linea); border-radius: 2cqw; padding: 3cqw; }
+  .cita .q { font-size: 2.3cqw; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+  .cita .q em { font-style: normal; color: var(--rosa); }
+  .cita p { margin-top: 1.6cqw; font-size: 1.35cqw; color: var(--gris); }
+
+  /* 3 · Funciones */
+  .funcs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; flex: 1; align-content: center; }
+  .f { border: 1px solid var(--linea); border-radius: 1.6cqw; padding: 2cqw; background: #fff; }
+  .f .ic { font-size: 2.3cqw; }
+  .f b { display: block; font-size: 1.6cqw; margin: .8cqw 0 .5cqw; }
+  .f span { font-size: 1.25cqw; color: var(--gris); line-height: 1.45; display: block; }
+
+  /* 4 · Pantallas */
+  .galeria { display: flex; justify-content: space-between; align-items: flex-start; flex: 1; padding-top: .5cqw; }
+  .galeria figure { display: flex; flex-direction: column; align-items: center; gap: 1.1cqw; }
+  .galeria figcaption { font-size: 1.2cqw; font-weight: 700; text-align: center; }
+  .galeria figcaption small { display: block; font-weight: 400; color: var(--gris); font-size: 1.05cqw; }
+  .galeria .tel { width: 13.2cqw; }
+  .galeria figure:nth-child(even) { margin-top: 1.6cqw; }
+
+  /* 5 · Reportes */
+  .rep { display: grid; grid-template-columns: auto 1fr; gap: 5cqw; align-items: center; flex: 1; }
+  .rep .fonos { display: flex; gap: 1.6cqw; }
+  .datos { display: grid; gap: 1.4cqw; margin-top: 2cqw; }
+  .dato { display: flex; gap: 1.4cqw; align-items: baseline; }
+  .dato b { font-size: 1.55cqw; min-width: 16cqw; }
+  .dato span { font-size: 1.35cqw; color: var(--gris); }
+
+  /* 6 · Arquitectura */
+  .arq { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.6cqw; align-items: center; }
+  .diag { display: grid; gap: .7cqw; margin-top: -1cqw; }
+  .capa { border-radius: 1.4cqw; padding: 1.2cqw 1.8cqw; border: 1.5px solid; }
+  .capa b { font-size: 1.5cqw; display: block; }
+  .capa span { font-size: 1.2cqw; color: var(--gris); display: block; margin-top: .3cqw; line-height: 1.4; }
+  .capa .tag { font-style: normal; display: inline-block; font-size: 1cqw; font-weight: 700; padding: .25cqw .8cqw; border-radius: 99px; margin-right: .5cqw; margin-top: .7cqw; }
+  .c1 { border-color: #f8bbd0; background: #fff5f9; } .c1 .tag { background: var(--rosa-claro); color: var(--rosa); }
+  .c2 { border-color: #ffe0b2; background: #fffaf2; } .c2 .tag { background: #ffe0b2; color: #a75b00; }
+  .c3 { border-color: #c8e6c9; background: #f6fbf6; } .c3 .tag { background: #c8e6c9; color: #1b5e20; }
+  .flecha { text-align: center; font-size: 1.1cqw; color: var(--gris); line-height: 1; }
+  .flecha i { font-style: normal; font-size: 1.5cqw; color: var(--rosa); display: block; }
+  .pasos { list-style: none; counter-reset: p; display: grid; gap: 1.2cqw; }
+  .pasos li { counter-increment: p; display: flex; gap: 1.2cqw; font-size: 1.35cqw; color: #3b3541; line-height: 1.45; }
+  .pasos li::before { content: counter(p); flex: none; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: var(--tinta); color: #fff; font-weight: 700; font-size: 1.1cqw; display: grid; place-items: center; }
+  .sub { font-size: 1.15cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); margin-bottom: 1.4cqw; }
+
+  /* 7 · Lenguajes */
+  .lang { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: center; }
+  .barra { display: flex; height: 1.4cqw; border-radius: 99px; overflow: hidden; margin: 1cqw 0 2.4cqw; }
+  .lrow { display: grid; grid-template-columns: 1.2cqw 11cqw 1fr 6cqw; align-items: center; gap: 1cqw; padding: 1.1cqw 0; border-bottom: 1px solid var(--linea); }
+  .lrow .dot { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; }
+  .lrow b { font-size: 1.5cqw; }
+  .lrow span { font-size: 1.2cqw; color: var(--gris); }
+  .lrow em { font-style: normal; font-size: 1.5cqw; font-weight: 700; text-align: right; }
+  .herr { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; }
+  .h { border: 1px solid var(--linea); border-radius: 1.2cqw; padding: 1.4cqw 1.6cqw; }
+  .h b { font-size: 1.4cqw; display: block; }
+  .h span { font-size: 1.15cqw; color: var(--gris); }
+
+  /* 8 · Decisiones */
+  .dec { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6cqw 2.4cqw; flex: 1; align-content: center; }
+  .d { display: flex; gap: 1.5cqw; }
+  .d .n { flex: none; font-size: 2.6cqw; font-weight: 800; color: var(--rosa-2); line-height: 1; width: 3.6cqw; }
+  .d b { font-size: 1.55cqw; display: block; margin-bottom: .4cqw; }
+  .d span { font-size: 1.25cqw; color: var(--gris); line-height: 1.5; display: block; }
+  code { font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, monospace; font-size: .9em; background: #f5eff3; padding: .1em .35em; border-radius: .3em; color: #8E0E44; }
+
+  /* 9 · Cierre */
+  .cierre { background: var(--tinta); color: #fff; }
+  .cierre .in { justify-content: center; }
+  .cierre h2 { color: #fff; font-size: 4.4cqw; max-width: 60cqw; }
+  .cierre p { color: #cfc6d6; }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; margin-top: 3.4cqw; }
+  .lk { background: #2c2733; border: 1px solid #3a3342; border-radius: 1.4cqw; padding: 1.8cqw; color: #fff; text-decoration: none; display: block; }
+  .lk small { display: block; font-size: 1cqw; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa-2); font-weight: 700; }
+  .lk b { display: block; color: #fff; font-size: 1.45cqw; margin-top: .7cqw; word-break: break-word; }
+  .lk span { display: block; color: #a99fb3; font-size: 1.15cqw; margin-top: .4cqw; }
+  .cierre .marca, .cierre .num { color: #8d8396; }
+
+  .ayuda { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(20,16,24,.85); color: #eee; font-size: 13px; padding: 7px 14px; border-radius: 99px; }
+  .ayuda a { color: #F48FB1; }
+
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html { background: #fff; }
+    .deck { padding: 0; gap: 0; display: block; }
+    .slide { width: 1280px; height: 720px; border-radius: 0; box-shadow: none; page-break-after: always; break-after: page; }
+    .ayuda { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- 1 -->
+  <section class="slide portada"><div class="in">
+    <div class="txt">
+      <div class="kick">Proyecto personal · App Android</div>
+      <h1>Mi Emprendimiento</h1>
+      <p>Una app para que un pequeño emprendimiento lleve sus ventas, gastos, fiados e inversión desde el celular, sin internet y sin planillas.</p>
+      <div class="autor"><div class="av">JP</div><div>Juan Pablo Caro Carrasco<small>Ingeniería en Informática · Duoc UC</small></div></div>
+    </div>
+    <div class="fonos">
+      <div class="tel sm"><img src="img/00-bienvenida.jpg" alt="Pantalla de bienvenida"></div>
+      <div class="tel"><img src="img/01-inicio.jpg" alt="Pantalla de inicio con el resumen del mes"></div>
+    </div>
+  </div><div class="marca">Mi Emprendimiento</div><div class="num">01</div></section>
+
+  <!-- 2 -->
+  <section class="slide"><div class="in">
+    <div class="kick">El problema</div>
+    <h2>Vender es lo fácil.<br>Saber si se gana plata, no tanto.</h2>
+    <div class="dos">
+      <ul class="lista">
+        <li><div class="ic">📒</div><div><b>Ventas anotadas en cualquier parte</b><span>Cuadernos, notas y mensajes sueltos: difícil saber cuánto se vendió en el mes.</span></div></li>
+        <li><div class="ic">🤝</div><div><b>Fiados que se olvidan</b><span>Quién debe, cuánto y desde cuándo, sin un registro claro.</span></div></li>
+        <li><div class="ic">🧾</div><div><b>Gastos e inversión mezclados</b><span>Sin separar lo que se compra cada semana de lo que se invirtió al comenzar.</span></div></li>
+        <li><div class="ic">📵</div><div><b>Herramientas pensadas para otros</b><span>Las apps contables piden cuentas, suscripción e internet, y son complejas para el día a día.</span></div></li>
+      </ul>
+      <div class="cita">
+        <div class="q">El objetivo: que la dueña registre una venta en <em>segundos</em> y sepa al instante su <em>ganancia real</em>.</div>
+        <p>La app se diseñó para una usuaria concreta (Susana, dueña de un emprendimiento), con lenguaje simple, botones grandes y todo en español.</p>
+      </div>
+    </div>
+  </div><div class="marca">Mi Emprendimiento</div><div class="num">02</div></section>
+
+  <!-- 3 -->
+  <section class="slide"><div class="in">
+    <div class="kick">La solución</div>
+    <h2>Todo el negocio en cinco pestañas</h2>
+    <div class="funcs">
+      <div class="f"><div class="ic">🛍️</div><b>Ventas con varios productos</b><span>Cantidad × precio por línea, total automático y pago en efectivo, transferencia o fiado.</span></div>
+      <div class="f"><div class="ic">📒</div><b>Control de deudas</b><span>Nombre obligatorio en ventas fiadas; al pagar se registra método y fecha del pago.</span></div>
+      <div class="f"><div class="ic">🧾</div><b>Gastos detallados</b><span>Tipos de gasto editables y líneas de lo comprado con total calculado.</span></div>
+      <div class="f"><div class="ic">📈</div><b>Ganancia e inversión</b><span>Ganancia = ventas − gastos. La inversión va aparte y se muestra el % recuperado.</span></div>
+      <div class="f"><div class="ic">📊</div><b>Reportes</b><span>Ranking por unidades o por dinero y comparación de hasta 4 productos en los últimos 6 meses.</span></div>
+      <div class="f"><div class="ic">💾</div><b>Respaldo en Excel</b><span>Copia automática cada 30 días (.xlsx + .json), exportación manual y restauración.</span></div>
+    </div>
+  </div><div class="marca">Mi Emprendimiento</div><div class="num">03</div></section>
+
+  <!-- 4 -->
+  <section class="slide"><div class="in">
+    <div class="kick">La app</div>
+    <h2>Pantallas principales</h2>
+    <div class="galeria">
+      <figure><div class="tel"><img src="img/01-inicio.jpg" alt="Inicio"></div><figcaption>Inicio<small>Resumen del mes</small></figcaption></figure>
+      <figure><div class="tel"><img src="img/02-ventas.jpg" alt="Ventas"></div><figcaption>Ventas<small>Agrupadas por día</small></figcaption></figure>
+      <figure><div class="tel"><img src="img/03-nueva-venta.jpg" alt="Nueva venta"></div><figcaption>Nueva venta<small>Varios productos</small></figcaption></figure>
+      <figure><div class="tel"><img src="img/04-gastos.jpg" alt="Gastos"></div><figcaption>Gastos<small>Por tipo</small></figcaption></figure>
+      <figure><div class="tel"><img src="img/07-deudas.jpg" alt="Deudas"></div><figcaption>Deudas<small>Quién debe y cuánto</small></figcaption></figure>
+    </div>
+  </div><div class="marca">Mi Emprendimiento</div><div class="num">04</div></section>
+
+  <!-- 5 -->
+  <section class="slide"><div class="in">
+    <div class="rep">
+      <div class="fonos">
+        <div class="tel"><img src="img/05-reportes.jpg" alt="Ranking de productos"></div>
+        <div class="tel"><img src="img/08-inversion.jpg" alt="Inversión y recuperación"></div>
+      </div>
+      <div>
+        <div class="kick">Reportes</div>
+        <h2>Datos para decidir qué producir y cuándo</h2>
+        <p>Los reportes transforman los registros diarios en información útil para el negocio.</p>
+        <div class="datos">
+          <div class="dato"><b>🏆 Lo más vendido</b><span>Ranking por unidades o por dinero, con su % del total.</span></div>
+          <div class="dato"><b>⚖️ Comparar productos</b><span>Hasta 4 productos, unidades por mes, últimos 6 meses.</span></div>
+          <div class="dato"><b>🧾 Gastos por tipo</b><span>En qué se va el dinero del período.</span></div>
+          <div class="dato"><b>📈 Ganancia mensual</b><span>Ventas, gastos y ganancia mes a mes.</span></div>
+          <div class="dato"><b>💰 Inversión</b><span>Total invertido y porcentaje ya recuperado.</span></div>
+        </div>
+      </div>
+    </div>
+  </div><div class="marca">Mi Emprendimiento</div><div class="num">05</div></section>
+
+  <!-- 6 -->
+  <section class="slide"><div class="in">
+    <div class="kick">Arquitectura</div>
+    <h2>App híbrida, 100 % local, con despliegue automático</h2>
+    <div class="arq">
+      <div class="diag">
+        <div class="capa c1"><b>Interfaz · HTML + CSS + JavaScript</b><span>SPA sin frameworks: vistas, formularios, cálculos y reportes. Generador de Excel propio.</span>
+          <span><i class="tag">index.html</i><i class="tag">app.js</i><i class="tag">estilos.css</i><i class="tag">xlsx.js</i></span></div>
+        <div class="flecha"><i>⇅</i>Puente JavaScript ↔ Android (<code>@JavascriptInterface</code>)</div>
+        <div class="capa c2"><b>Contenedor nativo · Java</b><span>WebView, lectura y escritura segura de datos, archivos en Descargas, abrir y compartir Excel.</span>
+          <span><i class="tag">MainActivity.java</i></span></div>
+        <div class="flecha"><i>⇅</i>Almacenamiento interno del teléfono</div>
+        <div class="capa c3"><b>Datos · JSON local</b><span><code>datos.json</code> + copia previa <code>datos.prev.json</code>. Sin permiso de internet.</span></div>
+      </div>
+      <div>
+        <div class="sub">CI/CD con GitHub Actions</div>
+        <ol class="pasos">
+          <li><span>Cada cambio en <code>main</code> activa el workflow <code>compilar-apk.yml</code>.</span></li>
+          <li><span>Se prepara Java 17 y Gradle, y se compila el APK firmado.</span></li>
+          <li><span>Se publica automáticamente como nuevo Release en GitHub.</span></li>
+          <li><span>Un enlace fijo descarga siempre la última versión; al actualizar no se pierden datos.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div><div class="marca">Mi Emprendimiento</div><div class="num">06</div></section>
+
+  <!-- 7 -->
+  <section class="slide"><div class="in">
+    <div class="kick">Tecnologías</div>
+    <h2>Lenguajes y herramientas utilizadas</h2>
+    <div class="lang">
+      <div>
+        <div class="sub">Lenguajes del repositorio (según GitHub)</div>
+        <div class="barra"><div style="width:75.1%;background:#f1e05a"></div><div style="width:12.6%;background:#663399"></div><div style="width:10.8%;background:#b07219"></div><div style="width:1.5%;background:#e34c26"></div></div>
+        <div class="lrow"><i class="dot" style="background:#f1e05a"></i><b>JavaScript</b><span>Lógica, cálculos, reportes, Excel</span><em>75,1 %</em></div>
+        <div class="lrow"><i class="dot" style="background:#663399"></i><b>CSS</b><span>Diseño móvil y componentes</span><em>12,6 %</em></div>
+        <div class="lrow"><i class="dot" style="background:#b07219"></i><b>Java</b><span>Contenedor Android y archivos</span><em>10,8 %</em></div>
+        <div class="lrow"><i class="dot" style="background:#e34c26"></i><b>HTML</b><span>Estructura de la interfaz</span><em>1,5 %</em></div>
+      </div>
+      <div>
+        <div class="sub">Plataforma y herramientas</div>
+        <div class="herr">
+          <div class="h"><b>Android SDK</b><span>minSdk 26 (Android 8) · target 34</span></div>
+          <div class="h"><b>WebView</b><span>Interfaz web dentro de la app nativa</span></div>
+          <div class="h"><b>Gradle</b><span>Compilación y firma del APK</span></div>
+          <div class="h"><b>GitHub Actions</b><span>Integración y entrega continua</span></div>
+          <div class="h"><b>GitHub Releases</b><span>Distribución del APK</span></div>
+          <div class="h"><b>Office Open XML</b><span>Excel .xlsx generado sin librerías</span></div>
+        </div>
+      </div>
+    </div>
+  </div><div class="marca">Mi Emprendimiento</div><div class="num">07</div></section>
+
+  <!-- 8 -->
+  <section class="slide"><div class="in">
+    <div class="kick">Desafíos técnicos</div>
+    <h2>Decisiones de diseño destacadas</h2>
+    <div class="dec">
+      <div class="d"><div class="n">01</div><div><b>Privacidad por diseño</b><span>La app no solicita permiso de internet: los datos del negocio nunca salen del teléfono.</span></div></div>
+      <div class="d"><div class="n">02</div><div><b>Guardado a prueba de fallos</b><span>Escritura atómica (archivo temporal + renombrado) y copia previa por si el archivo se corrompe.</span></div></div>
+      <div class="d"><div class="n">03</div><div><b>Excel sin dependencias</b><span>Generador propio de .xlsx en JavaScript (ZIP + CRC32 + XML), con formatos de dinero, fecha y porcentaje.</span></div></div>
+      <div class="d"><div class="n">04</div><div><b>Actualizaciones sin pérdida de datos</b><span>Firma constante del APK para instalar nuevas versiones encima de la anterior.</span></div></div>
+      <div class="d"><div class="n">05</div><div><b>Respaldo automático</b><span>Cada 30 días se guarda un Excel y un .json en Descargas; se puede restaurar en otro teléfono.</span></div></div>
+      <div class="d"><div class="n">06</div><div><b>Pensada para la usuaria</b><span>Lenguaje cotidiano, confirmaciones antes de borrar y botón atrás de Android integrado.</span></div></div>
+    </div>
+  </div><div class="marca">Mi Emprendimiento</div><div class="num">08</div></section>
+
+  <!-- 9 -->
+  <section class="slide cierre"><div class="in">
+    <div class="kick">Pruébala</div>
+    <h2>Código abierto y listo para instalar</h2>
+    <p>Desarrollada por Juan Pablo Caro Carrasco, estudiante de Ingeniería en Informática en Duoc UC.</p>
+    <div class="links">
+      <a class="lk" href="https://github.com/littleworldd/mi-emprendimiento"><small>Código fuente</small><b>github.com/littleworldd/mi-emprendimiento</b><span>Repositorio público</span></a>
+      <a class="lk" href="https://github.com/littleworldd/mi-emprendimiento/releases/latest/download/MiEmprendimiento.apk"><small>Descargar</small><b>MiEmprendimiento.apk</b><span>Última versión · Android 8 o superior</span></a>
+      <a class="lk" href="https://github.com/littleworldd/mi-emprendimiento/blob/main/docs/Presentacion-Mi-Emprendimiento.pdf"><small>Presentación</small><b>Versión PDF</b><span>Para descargar o imprimir</span></a>
+    </div>
+  </div><div class="marca">Mi Emprendimiento</div><div class="num">09</div></section>
+
+</main>
+<div class="ayuda">Usa ↑ ↓ para avanzar · <a href="Presentacion-Mi-Emprendimiento.pdf">Descargar PDF</a> · <a href="https://github.com/littleworldd/mi-emprendimiento">Ver código</a></div>
+<script>
+  const s = [...document.querySelectorAll('.slide')];
+  addEventListener('keydown', e => {
+    const k = e.key; if (!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','PageDown','PageUp',' '].includes(k)) return;
+    e.preventDefault();
+    const mid = innerHeight / 2;
+    let i = s.findIndex(x => { const r = x.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+    if (i < 0) i = 0;
+    i += (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') ? -1 : 1;
+    s[Math.max(0, Math.min(s.length - 1, i))].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
+</body>
+</html>
